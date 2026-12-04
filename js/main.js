@@ -377,9 +377,22 @@ $("opt-timer").addEventListener("change", (e) => {
 $("btn-mute").addEventListener("click", () => setSound(!opts.sound));
 $("btn-voice").addEventListener("click", () => setVoice(!opts.voice));
 
+const secretAudio = new Audio("assets/secret.mp3");
+secretAudio.preload = "none";
+
 document.addEventListener("keydown", (e) => {
-  if (!$("screen-game").classList.contains("active") || !S) return;
   const k = e.key.toLowerCase();
+  if (k === "p" && !e.repeat) {
+    if (secretAudio.paused) {
+      secretAudio.currentTime = 0;
+      secretAudio.play().catch(() => {});
+    } else {
+      secretAudio.pause();
+      secretAudio.currentTime = 0;
+    }
+    return;
+  }
+  if (!$("screen-game").classList.contains("active") || !S) return;
   if (k === "enter" && !$("feedback").classList.contains("hidden")) {
     $("btn-next").click();
     return;
